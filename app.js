@@ -1,4 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 仅在需要时加载播放器，避免两个视频同时初始化。
+  document.querySelectorAll(".bili-load").forEach((button) => {
+    button.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      const params = new URLSearchParams({
+        bvid: button.dataset.bvid,
+        page: "1",
+        danmaku: "0",
+        autoplay: "0"
+      });
+      frame.src = `https://player.bilibili.com/player.html?${params}`;
+      frame.title = button.dataset.title;
+      frame.allowFullscreen = true;
+      frame.setAttribute("allow", "fullscreen; picture-in-picture");
+      frame.setAttribute("scrolling", "no");
+      frame.setAttribute("sandbox", "allow-top-navigation allow-same-origin allow-forms allow-scripts allow-popups");
+      button.replaceWith(frame);
+    });
+  });
+
   // 1. 倍速控制
   const speedButtons = document.querySelectorAll(".btn-chip[data-target]");
   speedButtons.forEach((btn) => {
